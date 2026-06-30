@@ -1,0 +1,159 @@
+'use client'
+
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import Link from 'next/link'
+import { Search, MapPin, Phone, Calendar, Building2, Globe, ChevronRight } from 'lucide-react'
+import { centers } from '@/lib/data'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import type { CenterType } from '@/types'
+
+const typeFilters = ['All', 'Imambargah', 'Mosque', 'Centre', 'Husainiya']
+
+const typeMap: Record<string, CenterType> = {
+  Imambargah: 'IMAMBARGAH',
+  Mosque: 'MOSQUE',
+  Centre: 'CENTER',
+  Husainiya: 'HUSAINIYA',
+}
+
+const typeLabel: Record<CenterType, string> = {
+  IMAMBARGAH: 'Imambargah',
+  MOSQUE: 'Mosque',
+  CENTER: 'Community Centre',
+  HUSAINIYA: 'Hussainiyya',
+}
+
+const typeBadge: Record<CenterType, 'purple' | 'blue' | 'green' | 'gold'> = {
+  IMAMBARGAH: 'purple',
+  MOSQUE: 'blue',
+  CENTER: 'green',
+  HUSAINIYA: 'gold',
+}
+
+export default function CentersPage() {
+  const [search, setSearch] = useState('')
+  const [type, setType] = useState('All')
+
+  const filtered = centers.filter((c) => {
+    const matchSearch =
+      c.name.toLowerCase().includes(search.toLowerCase()) ||
+      c.city.toLowerCase().includes(search.toLowerCase()) ||
+      (c.description ?? '').toLowerCase().includes(search.toLowerCase())
+    const matchType = type === 'All' || c.type === typeMap[type]
+    return matchSearch && matchType
+  })
+
+  return (
+    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      {/* Header */}
+      <div className="mb-10">
+        <div className="text-xs text-gold tracking-widest uppercase mb-2">Community</div>
+        <h1 className="text-4xl font-bold text-white mb-2">Community Centres</h1>
+        <p className="text-white/45 text-sm">
+          Imambargahs, mosques, and community spaces across the GTA
+        </p>
+      </div>
+
+      {/* Search */}
+      <div className="relative mb-6">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+        <input
+          type="text"
+          placeholder="Search centres, cities..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="w-full pl-11 pr-4 py-3 rounded-xl bg-card border border-white/8 text-white placeholder:text-white/30 text-sm focus:outline-none focus:border-gold/40 transition-all"
+        />
+      </div>
+
+      {/* Type filters */}
+      <div className="flex flex-wrap gap-2 mb-8">
+        {typeFilters.map((f) => (
+          <button
+            key={f}
+            onClick={() => setType(f)}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all border ${
+              type === f
+                ? 'bg-gold text-black border-gold'
+                : 'border-white/10 text-white/50 hover:text-white hover:border-white/20'
+            }`}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+
+      {/* Cards */}
+      {filtered.length === 0 ? (
+        <div className="text-center py-20">
+          <Building2 className="w-12 h-12 text-white/10 mx-auto mb-4" />
+          <p className="text-white/40">No centres found.</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {filtered.map((center, i) => (
+            <motion.div
+              key={center.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.07 }}
+              className="rounded-2xl border border-white/8 bg-card hover:border-gold/20 transition-all group p-5"
+            >
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 rounded-xl bg-gold/8 border border-gold/15 flex items-center justify-center flex-shrink-0">
+                  <Building2 className="w-5 h-5 text-gold" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold text-white text-sm group-hover:text-gold transition-colors mb-1 leading-snug">
+                    {center.name}
+                  </h3>
+                  <Badge variant={typeBadge[center.type]}>{typeLabel[center.type]}</Badge>
+                </div>
+              </div>
+
+              {center.description && (
+                <p className="text-xs text-white/50 leading-relaxed mb-4 line-clamp-2">
+                  {center.description}
+                </p>
+              )}
+
+              <div className="space-y-1.5 mb-4">
+                <div className="flex items-center gap-2 text-xs text-white/40">
+                  <MapPin className="w-3 h-3 flex-shrink-0" />
+                  {center.address}, {center.city}
+                </div>
+                {center.phone && (
+                  <div className="flex items-center gap-2 text-xs text-white/40">
+                    <Phone className="w-3 h-3 flex-shrink-0" />
+                    {center.phone}
+                  </div>
+                )}
+                <div className="flex items-center gap-2 text-xs text-white/40">
+                  <Calendar className="w-3 h-3 flex-shrink-0" />
+                  {center.eventCount} upcoming events
+                </div>
+              </div>
+
+              <div className="flex gap-2">
+                <Link href={`/centers/${center.id}`} className="flex-1">
+                  <Button variant="outline" size="sm" fullWidth>
+                    View Centre <ChevronRight className="w-3.5 h-3.5" />
+                  </Button>
+                </Link>
+                {center.phone && (
+                  <a href={`tel:${center.phone}`}>
+                    <Button variant="ghost" size="sm" className="border border-white/8">
+                      <Phone className="w-3.5 h-3.5" />
+                    </Button>
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
