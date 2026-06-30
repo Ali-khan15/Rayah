@@ -1,80 +1,41 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Search, MapPin, ChevronDown } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Search } from 'lucide-react'
 
-const cities = ['Toronto, ON', 'Mississauga, ON', 'Brampton, ON', 'Vaughan, ON', 'Markham, ON', 'Scarborough, ON']
+const quickTags = ['Majlis Tonight', 'Niyaz', 'Scholars', 'Youth Events', 'Ladies Majlis']
 
 export function SearchBar() {
   const [query, setQuery] = useState('')
-  const [city, setCity] = useState('Toronto, ON')
 
   return (
-    <section className="py-8 bg-[#0a0a0a]">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-col sm:flex-row gap-3 max-w-3xl mx-auto"
-        >
-          {/* Search input */}
-          <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-            <input
-              type="text"
-              placeholder="Search events, businesses, niyaz..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-card border border-white/8 text-white placeholder:text-white/30 text-sm focus:outline-none focus:border-gold/40 focus:ring-1 focus:ring-gold/20 transition-all"
-            />
-          </div>
-
-          {/* City selector */}
-          <div className="relative">
-            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gold" />
-            <select
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              className="appearance-none pl-9 pr-8 py-3.5 rounded-xl bg-card border border-white/8 text-sm text-white/80 focus:outline-none focus:border-gold/40 cursor-pointer transition-all min-w-[160px]"
-            >
-              {cities.map((c) => (
-                <option key={c} value={c} className="bg-card text-white">
-                  {c}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/40 pointer-events-none" />
-          </div>
-
-          {/* Search button */}
-          <Button variant="primary" size="md" className="rounded-xl px-7 font-semibold tracking-wide">
-            <Search className="w-4 h-4" />
-            Search
-          </Button>
-        </motion.div>
-
-        {/* Quick tags */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="flex flex-wrap items-center gap-2 mt-4 justify-center"
-        >
-          <span className="text-xs text-white/30">Quick:</span>
-          {['Majalis Tonight', 'Niyaz Near Me', 'Halal Grocery', 'Family Doctor', 'Visiting Scholar'].map((tag) => (
-            <button
-              key={tag}
-              className="text-xs px-3 py-1 rounded-full border border-white/8 text-white/45 hover:text-white hover:border-gold/30 hover:bg-gold/5 transition-all"
-            >
-              {tag}
-            </button>
-          ))}
-        </motion.div>
+    <div className="space-y-3">
+      <div className="flex gap-2">
+        <div className="flex-1 relative">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+          <input
+            type="text"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder="Search events, mosques, businesses..."
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/8 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold/30 focus:bg-white/[0.06] transition-all"
+          />
+        </div>
+        <button className="px-5 py-2.5 rounded-xl bg-gold text-black text-sm font-semibold hover:bg-gold-light transition-colors flex-shrink-0">
+          Search
+        </button>
       </div>
-    </section>
+      <div className="flex flex-wrap gap-1.5">
+        {quickTags.map(tag => (
+          <button
+            key={tag}
+            onClick={() => setQuery(tag)}
+            className="px-2.5 py-1 rounded-full text-[11px] font-medium text-white/45 bg-white/[0.03] border border-white/8 hover:text-gold hover:border-gold/20 hover:bg-gold/5 transition-all"
+          >
+            {tag}
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }

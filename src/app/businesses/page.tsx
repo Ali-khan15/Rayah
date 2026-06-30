@@ -93,7 +93,7 @@ export default function BusinessesPage() {
           <div className="text-sm font-semibold text-white mb-0.5">Own a business?</div>
           <div className="text-xs text-white/50">List your business and reach thousands of Shia community members</div>
         </div>
-        <Link href="/list-business">
+        <Link href="/list/business">
           <Button variant="primary" size="sm" className="flex-shrink-0">
             List Your Business
           </Button>

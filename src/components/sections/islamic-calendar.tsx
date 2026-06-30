@@ -1,55 +1,47 @@
-'use client'
-
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 import { Moon, ChevronRight } from 'lucide-react'
 
 const hijriData = {
-  day: 4,
-  month: 'Muharram',
-  year: 1448,
-  monthArabic: 'مُحَرَّم',
-  gregorian: 'Monday, June 30, 2026',
-  significance: 'Month of Muharram — Days of Remembrance',
+  day: 17,
+  month: 'Dhu al-Qi\'dah',
+  year: 1446,
+  monthArabic: 'ذُو الْقِعْدَة',
+  gregorian: 'May 25, 2025',
+  significance: 'Month of Sacred Pilgrimage Preparation',
 }
 
 export function IslamicCalendar() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="rounded-2xl border border-gold/15 bg-card overflow-hidden"
-    >
-      {/* Header */}
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-white/6 bg-gold/[0.04]">
+    <div className="rounded-2xl border border-gold/15 bg-[#141414] overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-white/6 bg-gold/[0.03]">
         <Moon className="w-4 h-4 text-gold" />
         <span className="text-sm font-semibold text-gold">Islamic Calendar</span>
       </div>
 
-      {/* Calendar display */}
-      <div className="p-5 text-center">
-        <div className="text-xs text-white/35 tracking-widest uppercase mb-2">{hijriData.month}</div>
-        <div className="text-7xl font-bold text-white leading-none mb-2">{hijriData.day}</div>
-        <div className="text-2xl font-light text-gold/70 mb-1" dir="rtl">
-          {hijriData.monthArabic}
+      <div className="p-4 text-center">
+        {/* Moon icon decoration */}
+        <div className="flex items-center justify-center mb-3">
+          <div className="w-14 h-14 rounded-full bg-gradient-to-br from-gold/30 to-gold/5 border border-gold/20 flex items-center justify-center">
+            <Moon className="w-7 h-7 text-gold" />
+          </div>
         </div>
-        <div className="text-base font-medium text-white/80 mb-1">{hijriData.year} AH</div>
-        <div className="text-xs text-white/35 mb-4">{hijriData.gregorian}</div>
 
-        <div className="px-3 py-2 rounded-lg bg-gold/8 border border-gold/15">
-          <p className="text-xs text-gold/80 leading-relaxed">{hijriData.significance}</p>
+        <div className="text-[10px] text-white/35 tracking-widest uppercase mb-1">{hijriData.month}</div>
+        <div className="text-5xl font-bold text-white leading-none mb-1">{hijriData.day}</div>
+        <div className="text-sm font-medium text-white/60 mb-0.5">{hijriData.year} AH</div>
+        <div className="text-[11px] text-white/30 mb-4" dir="rtl">{hijriData.monthArabic}</div>
+        <div className="text-[11px] text-white/35 mb-4">{hijriData.gregorian}</div>
+
+        <div className="px-3 py-2 rounded-lg bg-gold/6 border border-gold/10 mb-4">
+          <p className="text-[10px] text-gold/70 leading-relaxed">{hijriData.significance}</p>
         </div>
-      </div>
 
-      <div className="px-4 pb-4">
         <Link href="/calendar">
-          <button className="w-full py-2 rounded-xl border border-white/8 text-xs text-white/50 hover:text-gold hover:border-gold/25 transition-all flex items-center justify-center gap-1">
-            View Full Calendar
-            <ChevronRight className="w-3 h-3" />
+          <button className="w-full py-2 rounded-xl border border-white/8 text-[11px] text-white/45 hover:text-gold hover:border-gold/20 transition-all flex items-center justify-center gap-1">
+            View Full Calendar <ChevronRight className="w-3 h-3" />
           </button>
         </Link>
       </div>
-    </motion.div>
+    </div>
   )
 }

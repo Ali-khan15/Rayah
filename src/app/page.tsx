@@ -11,31 +11,38 @@ import { GlobalVision } from '@/components/sections/global-vision'
 
 export default function HomePage() {
   return (
-    <>
-      <Hero />
-      <StatsBar />
-      <SearchBar />
-      <Highlights />
+    <div className="max-w-[1600px] mx-auto px-3 sm:px-4 py-4">
+      {/*
+        3-column layout:
+        Left  ~55% → Hero, Stats, Search, Highlights, Explore Categories
+        Center ~27% → Everything in One Place, Global Vision
+        Right  ~18% → Today Schedule, Islamic Calendar, Quran Verse
+      */}
+      <div className="grid grid-cols-1 xl:grid-cols-[1fr_340px_220px] gap-4">
 
-      {/* Two-column content area */}
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Main content (left) */}
-          <div className="flex-1 min-w-0">
-            <EverythingInOne />
-          </div>
-
-          {/* Sidebar (right) */}
-          <aside className="w-full lg:w-80 xl:w-96 flex-shrink-0 space-y-4">
-            <SidebarSchedule />
-            <IslamicCalendar />
-            <QuranVerse />
-          </aside>
+        {/* ── LEFT COLUMN ── */}
+        <div className="min-w-0 space-y-5">
+          <Hero />
+          <StatsBar />
+          <SearchBar />
+          <Highlights />
+          <ExploreCategories />
         </div>
-      </div>
 
-      <ExploreCategories />
-      <GlobalVision />
-    </>
+        {/* ── CENTER COLUMN ── */}
+        <div className="min-w-0 space-y-5">
+          <EverythingInOne />
+          <GlobalVision />
+        </div>
+
+        {/* ── RIGHT SIDEBAR ── */}
+        <div className="min-w-0 space-y-4">
+          <SidebarSchedule />
+          <IslamicCalendar />
+          <QuranVerse />
+        </div>
+
+      </div>
+    </div>
   )
 }
