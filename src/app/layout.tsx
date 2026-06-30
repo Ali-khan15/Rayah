@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/layout/navbar'
-import { Footer } from '@/components/layout/footer'
+import { ConditionalFooter } from '@/components/layout/conditional-footer'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -81,7 +81,7 @@ export default function RootLayout({
         <main className="flex-1 pt-16">
           {children}
         </main>
-        <Footer />
+        <ConditionalFooter />
       </body>
     </html>
   )
