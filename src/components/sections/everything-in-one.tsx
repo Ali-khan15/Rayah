@@ -1,13 +1,13 @@
 import Link from 'next/link'
 import {
   Calendar, Building2, Building, UtensilsCrossed, Briefcase, GraduationCap,
-  Moon, Megaphone, Newspaper, Heart, Gift, LayoutGrid,
+  Moon, Megaphone, Newspaper, Heart, Gift, LayoutGrid, Clock,
 } from 'lucide-react'
 import { everythingItems } from '@/lib/data'
 
 const iconMap: Record<string, React.ElementType> = {
   Calendar, Building2, Building, UtensilsCrossed, Briefcase, GraduationCap,
-  Moon, Megaphone, Newspaper, Heart, Gift, LayoutGrid,
+  Moon, Megaphone, Newspaper, Heart, Gift, LayoutGrid, Clock,
 }
 
 export function EverythingInOne() {

@@ -41,6 +41,7 @@ export const businessListingSchema = z.object({
     .email('Invalid email address')
     .optional()
     .or(z.literal('')),
+  images: z.array(z.string()).optional(),
   plan: z.enum(['starter', 'standard', 'premium', 'spotlight']),
 })
 
@@ -51,10 +52,13 @@ export const niyazListingSchema = z.object({
   serviceArea: z.string().min(2, 'Service area is required'),
   phone: z.string().regex(phoneRegex, 'Invalid phone number'),
   whatsapp: z.string().regex(/^\d{10,15}$/).optional().or(z.literal('')),
+  email: z.string().email().optional().or(z.literal('')),
+  website: z.string().url().optional().or(z.literal('')),
   pickup: z.boolean(),
   delivery: z.boolean(),
   categories: z.string().min(1, 'Please list at least one food item'),
   city: z.string().min(2),
+  images: z.array(z.string()).optional(),
   plan: z.enum(['starter', 'standard', 'premium', 'spotlight']),
 })
 

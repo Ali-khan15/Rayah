@@ -25,7 +25,7 @@ export async function submitBusinessListing(data: BusinessListingInput): Promise
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: 'You must be signed in to submit a listing.' }
 
-  const { tags, postalCode, ...rest } = parsed.data
+  const { tags, postalCode, images, ...rest } = parsed.data
   const tagArray = tags ? tags.split(',').map(t => t.trim()).filter(Boolean) : []
 
   const { data: listing, error } = await supabase
@@ -36,6 +36,7 @@ export async function submitBusinessListing(data: BusinessListingInput): Promise
       status: 'pending',
       slug: toSlug(rest.name),
       tags: tagArray,
+      images: images ?? [],
       postal_code: postalCode || null,
       phone: rest.phone || null,
       whatsapp: rest.whatsapp || null,
@@ -70,7 +71,7 @@ export async function submitNiyazListing(data: NiyazListingInput): Promise<Actio
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return { error: 'You must be signed in to submit a listing.' }
 
-  const { categories, whatsapp, ...rest } = parsed.data
+  const { categories, whatsapp, email, website, images, ...rest } = parsed.data
   const categoryArray = categories.split(',').map(c => c.trim()).filter(Boolean)
 
   const { data: listing, error } = await supabase
@@ -81,8 +82,11 @@ export async function submitNiyazListing(data: NiyazListingInput): Promise<Actio
       status: 'pending',
       slug: toSlug(rest.name),
       tags: categoryArray,
+      images: images ?? [],
       description: `${rest.description}\n\nService Area: ${rest.serviceArea}`,
       whatsapp: whatsapp || null,
+      email: email || null,
+      website: website || null,
       phone: rest.phone,
       name: rest.name,
       city: rest.city,

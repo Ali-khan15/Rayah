@@ -1,13 +1,13 @@
 import Link from 'next/link'
 import {
-  Building, Building2, Users, UtensilsCrossed, ShoppingCart,
-  Home, Shirt, Stethoscope, Scale, ArrowRight,
+  Building, UtensilsCrossed, ShoppingCart,
+  Home, Shirt, Stethoscope, Scale, ArrowRight, Briefcase,
 } from 'lucide-react'
 import { exploreCategories } from '@/lib/data'
 
 const iconMap: Record<string, React.ElementType> = {
-  Building, Building2, Users, UtensilsCrossed, ShoppingCart,
-  Home, Shirt, Stethoscope, Scale,
+  Building, UtensilsCrossed, ShoppingCart,
+  Home, Shirt, Stethoscope, Scale, Briefcase,
 }
 
 export function ExploreCategories() {

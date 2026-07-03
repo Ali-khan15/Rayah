@@ -7,6 +7,12 @@ import type { SignUpInput, SignInInput } from '@/lib/validations/auth'
 
 type ActionResult = { error: string } | { success: string }
 
+function roleToListingPath(role: string): string {
+  if (role === 'business') return '/list/business'
+  if (role === 'niyaz') return '/list/niyaz'
+  return '/dashboard'
+}
+
 export async function signUp(data: SignUpInput): Promise<ActionResult> {
   const parsed = signUpSchema.safeParse(data)
   if (!parsed.success) {
@@ -39,7 +45,7 @@ export async function signUp(data: SignUpInput): Promise<ActionResult> {
   }
 
   if (authData?.session) {
-    redirect('/dashboard')
+    redirect(roleToListingPath(role))
   }
 
   return { success: 'Check your email to confirm your account.' }

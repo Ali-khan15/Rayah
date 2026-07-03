@@ -1,4 +1,4 @@
-import type { Event, Center, Business, Niyaz, Scholar, ScheduleItem, Stat } from '@/types'
+import type { Event, Center, Business, Niyaz, ScheduleItem, Stat } from '@/types'
 
 export const stats: Stat[] = [
   { label: 'Events Today', value: 32, icon: 'calendar' },
@@ -269,56 +269,23 @@ export const niyazProviders: Niyaz[] = [
   },
 ]
 
-export const scholars: Scholar[] = [
-  {
-    id: '1',
-    name: 'Maulana Syed Ali Raza Rizvi',
-    specialty: 'Islamic Philosophy & Ethics',
-    city: 'Toronto, ON',
-    upcomingEvents: 4,
-    bio: 'Graduate of Hawza Ilmiyya, Qom. Specializing in Islamic jurisprudence and contemporary issues.',
-  },
-  {
-    id: '2',
-    name: 'Sheikh Usama Al-Atar',
-    specialty: 'Quran & Tafseer',
-    city: 'Visiting — Toronto',
-    upcomingEvents: 2,
-    bio: 'Renowned scholar from Iraq, specializing in Quranic sciences and Islamic history.',
-  },
-  {
-    id: '3',
-    name: 'Maulana Nusrat Abbas Bukhari',
-    specialty: 'Seerah & Azadari',
-    city: 'Visiting — Toronto',
-    upcomingEvents: 3,
-    bio: 'Scholar and orator visiting from Pakistan for the Muharram programs.',
-  },
-]
 
 export const exploreCategories = [
-  { id: 'mosques', label: 'Mosques', icon: 'Building', href: '/mosques' },
-  { id: 'imambargahs', label: 'Imambargahs', icon: 'Building2', href: '/centers?type=imambargah' },
-  { id: 'centers', label: 'Community Centers', icon: 'Users', href: '/centers' },
-  { id: 'niyaz', label: 'Niyaz & Caterers', icon: 'UtensilsCrossed', href: '/niyaz' },
+  { id: 'centers', label: 'Mosques / Centers', icon: 'Building', href: '/centers' },
+  { id: 'niyaz', label: 'Niyaz / Caterers', icon: 'UtensilsCrossed', href: '/niyaz' },
   { id: 'grocery', label: 'Grocery Stores', icon: 'ShoppingCart', href: '/businesses?cat=grocery' },
   { id: 'real-estate', label: 'Real Estate', icon: 'Home', href: '/businesses?cat=real-estate' },
   { id: 'clothing', label: 'Clothing Stores', icon: 'Shirt', href: '/businesses?cat=clothing' },
   { id: 'doctors', label: 'Doctors', icon: 'Stethoscope', href: '/businesses?cat=doctors' },
   { id: 'lawyers', label: 'Lawyers', icon: 'Scale', href: '/businesses?cat=lawyers' },
+  { id: 'businesses', label: 'All Businesses', icon: 'Briefcase', href: '/businesses' },
 ]
 
 export const everythingItems = [
   { id: 'events', title: 'Events & Programs', description: 'Find majalis, lectures, and programs', icon: 'Calendar', href: '/events' },
-  { id: 'centers', title: 'Community Centers', description: 'Explore centers and imambargahs', icon: 'Building2', href: '/centers' },
-  { id: 'mosques', title: 'Mosques Finder', description: 'Find mosques near you', icon: 'Building', href: '/mosques' },
-  { id: 'niyaz', title: 'Niyaz & Caterers', description: 'Find niyaz, caterers and home chefs', icon: 'UtensilsCrossed', href: '/niyaz' },
+  { id: 'centers', title: 'Mosques / Centers', description: 'Mosques, imambargahs, and community spaces', icon: 'Building', href: '/centers' },
+  { id: 'niyaz', title: 'Niyaz / Caterers', description: 'Find niyaz, caterers and home chefs', icon: 'UtensilsCrossed', href: '/niyaz' },
   { id: 'businesses', title: 'Business Directory', description: 'Support Shia-owned businesses', icon: 'Briefcase', href: '/businesses' },
-  { id: 'scholars', title: 'Scholars Directory', description: 'Find scholars and their programs', icon: 'GraduationCap', href: '/scholars' },
   { id: 'calendar', title: 'Islamic Calendar', description: 'Stay updated with important dates', icon: 'Moon', href: '/calendar' },
   { id: 'announcements', title: 'Announcements', description: 'Community news and updates', icon: 'Megaphone', href: '/announcements' },
-  { id: 'jobs', title: 'Jobs & Classifieds', description: 'Jobs, services and classified listings', icon: 'Newspaper', href: '/jobs' },
-  { id: 'matrimonial', title: 'Matrimonial', description: 'Trusted Shia matrimonial service', icon: 'Heart', href: '/matrimonial' },
-  { id: 'donate', title: 'Donate & Support', description: 'Support community initiatives', icon: 'Gift', href: '/donate' },
-  { id: 'more', title: 'More', description: 'Explore more features', icon: 'LayoutGrid', href: '/more' },
 ]

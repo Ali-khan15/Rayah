@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Building2, UtensilsCrossed, Building, GraduationCap, ArrowRight } from 'lucide-react'
+import { Building2, UtensilsCrossed, Calendar, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'List Your Business',
-  description: 'List your business, niyaz service, mosque, or community center on Shia Connect.',
+  title: 'List Your Business or Event — Shia Connect',
+  description: 'List your business, niyaz service, or community event on Shia Connect and connect with thousands of community members.',
 }
 
 const listingTypes = [
@@ -19,32 +19,24 @@ const listingTypes = [
   {
     id: 'niyaz',
     icon: UtensilsCrossed,
-    title: 'Niyaz Provider',
+    title: 'Niyaz / Caterer',
     description: 'Home-based niyaz cooks, catering services, and restaurants offering niyaz.',
     href: '/list/niyaz',
     examples: ['Home Niyaz', 'Catering', 'Restaurant Niyaz'],
   },
   {
-    id: 'center',
-    icon: Building,
-    title: 'Mosque / Center',
-    description: 'Mosques, imambargahs, husainiyas, and community centers.',
-    href: '/list/center',
-    examples: ['Imambargah', 'Mosque', 'Community Centre'],
-  },
-  {
-    id: 'scholar',
-    icon: GraduationCap,
-    title: 'Scholar / Event',
-    description: 'Scholars, speakers, and organizers listing programs and lectures.',
-    href: '/list/scholar',
-    examples: ['Lecture Series', 'Visiting Scholar', 'Program'],
+    id: 'event',
+    icon: Calendar,
+    title: 'Event',
+    description: 'Majalis, lectures, youth programs, Muharram programs, and community gatherings.',
+    href: '/list/event',
+    examples: ['Majlis', 'Lecture', 'Youth Program', 'Arbaeen'],
   },
 ]
 
 export default function ListPage() {
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-14">
       <div className="text-center mb-12">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/10 border border-gold/20 text-gold text-[11px] font-semibold tracking-widest uppercase mb-4">
           Self-Service Listings
@@ -53,11 +45,11 @@ export default function ListPage() {
           Reach the Community
         </h1>
         <p className="text-white/45 text-base max-w-lg mx-auto leading-relaxed">
-          List your business, niyaz service, mosque, or event on Shia Connect and connect with thousands of community members.
+          List your business or niyaz service on Shia Connect and connect with thousands of community members worldwide.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
         {listingTypes.map(type => {
           const Icon = type.icon
           return (

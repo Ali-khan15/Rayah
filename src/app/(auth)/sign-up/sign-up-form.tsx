@@ -1,18 +1,10 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { User, Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle, Building2, UtensilsCrossed, GraduationCap, Users } from 'lucide-react'
+import { User, Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle } from 'lucide-react'
 import { signUp } from '@/actions/auth'
 
-const roles = [
-  { id: 'community', label: 'Community Member', icon: Users, description: 'Discover events & listings' },
-  { id: 'business', label: 'Business Owner', icon: Building2, description: 'List your business' },
-  { id: 'niyaz', label: 'Niyaz Provider', icon: UtensilsCrossed, description: 'Offer niyaz services' },
-  { id: 'scholar', label: 'Scholar / Center', icon: GraduationCap, description: 'Manage your programs' },
-] as const
-
 export function SignUpForm() {
-  const [selectedRole, setSelectedRole] = useState<'community' | 'business' | 'niyaz' | 'scholar' | 'center'>('community')
   const [showPw, setShowPw] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
@@ -29,7 +21,7 @@ export function SignUpForm() {
         fullName: form.get('fullName') as string,
         email: form.get('email') as string,
         password: form.get('password') as string,
-        role: selectedRole,
+        role: 'community',
       })
       if ('error' in result) {
         setError(result.error)
@@ -58,34 +50,6 @@ export function SignUpForm() {
           {error}
         </div>
       )}
-
-      <div>
-        <label className="block text-xs font-medium text-white/50 mb-2">I am joining as a...</label>
-        <div className="grid grid-cols-2 gap-2">
-          {roles.map(role => {
-            const Icon = role.icon
-            const active = selectedRole === role.id
-            return (
-              <button
-                key={role.id}
-                type="button"
-                onClick={() => setSelectedRole(role.id)}
-                className={`flex flex-col items-start gap-1 p-3 rounded-xl border text-left transition-all ${
-                  active
-                    ? 'border-gold/30 bg-gold/[0.07]'
-                    : 'border-white/8 bg-white/[0.02] hover:border-white/15'
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${active ? 'text-gold' : 'text-white/30'}`} />
-                <span className={`text-xs font-semibold leading-tight ${active ? 'text-white' : 'text-white/50'}`}>
-                  {role.label}
-                </span>
-                <span className="text-[10px] text-white/25 leading-tight">{role.description}</span>
-              </button>
-            )
-          })}
-        </div>
-      </div>
 
       <div>
         <label className="block text-xs font-medium text-white/50 mb-1.5">Full name</label>

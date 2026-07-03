@@ -4,27 +4,33 @@ import { Mail, MapPin } from 'lucide-react'
 const footerLinks = {
   Discover: [
     { label: 'Events & Majalis', href: '/events' },
-    { label: 'Community Centres', href: '/centers' },
-    { label: 'Mosques', href: '/mosques' },
+    { label: 'Mosques / Centers', href: '/centers' },
     { label: 'Businesses', href: '/businesses' },
-    { label: 'Niyaz', href: '/niyaz' },
-    { label: 'Scholars', href: '/scholars' },
+    { label: 'Niyaz / Caterers', href: '/niyaz' },
   ],
   Platform: [
     { label: 'List Your Business', href: '/list/business' },
-    { label: 'Add Your Centre', href: '/list/center' },
     { label: 'Niyaz Provider', href: '/list/niyaz' },
+    { label: 'Submit an Event', href: '/list/event' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Advertise', href: '/advertise' },
   ],
   Company: [
     { label: 'About Us', href: '/about' },
     { label: 'Contact', href: '/contact' },
+    { label: 'Help Center', href: '/help' },
     { label: 'Privacy Policy', href: '/privacy' },
     { label: 'Terms of Service', href: '/terms' },
-    { label: 'Help', href: '/help' },
   ],
 }
+
+const legalLinks = [
+  { label: 'About Us', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Help Center', href: '/help' },
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms of Service', href: '/terms' },
+]
 
 function HamsaIcon({ className }: { className?: string }) {
   return (
@@ -97,7 +103,7 @@ export function Footer() {
             </Link>
 
             <p className="text-sm text-white/45 leading-relaxed max-w-xs mb-5">
-              Your premium gateway to discover Toronto&apos;s Shia Muslim community — events, centres, businesses, and more.
+              Your premium gateway to discover the global Shia Muslim community — events, mosques, centers, businesses, and more.
             </p>
 
             <div className="space-y-1.5 text-xs text-white/35 mb-6">
@@ -142,9 +148,18 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-5 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-[11px] text-white/25">© {new Date().getFullYear()} Shia Connect. All rights reserved.</p>
-          <p className="text-[11px] text-white/25">Built with care for the global Shia community</p>
+        <div className="mt-12 pt-5 border-t border-white/5">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-4">
+            {legalLinks.map(link => (
+              <Link key={link.href} href={link.href} className="text-[11px] text-white/30 hover:text-white/60 transition-colors">
+                {link.label}
+              </Link>
+            ))}
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p className="text-[11px] text-white/20">© {new Date().getFullYear()} Shia Connect. All rights reserved.</p>
+            <p className="text-[11px] text-white/20">Built with care for the global Shia community</p>
+          </div>
         </div>
       </div>
     </footer>

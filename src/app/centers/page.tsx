@@ -50,9 +50,9 @@ export default function CentersPage() {
       {/* Header */}
       <div className="mb-10">
         <div className="text-xs text-gold tracking-widest uppercase mb-2">Community</div>
-        <h1 className="text-4xl font-bold text-white mb-2">Community Centres</h1>
+        <h1 className="text-4xl font-bold text-white mb-2">Mosques / Centers</h1>
         <p className="text-white/45 text-sm">
-          Imambargahs, mosques, and community spaces across the GTA
+          Mosques, imambargahs, husainiyas, and community spaces worldwide
         </p>
       </div>
 

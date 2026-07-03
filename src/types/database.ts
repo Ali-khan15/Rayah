@@ -1,8 +1,8 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
-export type UserRole = 'community' | 'business' | 'niyaz' | 'scholar' | 'center' | 'admin'
+export type UserRole = 'community' | 'business' | 'niyaz' | 'center' | 'admin'
 export type ListingStatus = 'pending' | 'approved' | 'rejected' | 'suspended'
-export type ListingType = 'business' | 'niyaz' | 'center' | 'mosque' | 'scholar' | 'event'
+export type ListingType = 'business' | 'niyaz' | 'center' | 'mosque' | 'event'
 export type SubscriptionPlan = 'starter' | 'standard' | 'premium' | 'spotlight'
 export type SubscriptionStatus = 'active' | 'past_due' | 'canceled' | 'trialing'
 

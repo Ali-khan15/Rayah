@@ -113,7 +113,20 @@ export default function EventsPage() {
 
               <div className="p-5">
                 <div className="flex items-start justify-between gap-3 mb-3">
-                  <Badge variant={badgeMap[event.type]}>{event.type}</Badge>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <Badge variant={badgeMap[event.type]}>{event.type}</Badge>
+                    {(event as { audience?: string }).audience && (
+                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                        (event as { audience?: string }).audience === 'Gents'
+                          ? 'bg-blue-500/10 border-blue-500/25 text-blue-300'
+                          : (event as { audience?: string }).audience === 'Ladies'
+                          ? 'bg-pink-500/10 border-pink-500/25 text-pink-300'
+                          : 'bg-gold/10 border-gold/20 text-gold'
+                      }`}>
+                        {(event as { audience?: string }).audience}
+                      </span>
+                    )}
+                  </div>
                   {event.isTonight && (
                     <span className="flex items-center gap-1 text-[10px] text-red-300 flex-shrink-0">
                       <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />

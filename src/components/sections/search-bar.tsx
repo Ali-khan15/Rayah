@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Search } from 'lucide-react'
 
-const quickTags = ['Majlis Tonight', 'Niyaz', 'Scholars', 'Youth Events', 'Ladies Majlis']
+const quickTags = ['Majlis Tonight', 'Niyaz', 'Youth Events', 'Ladies Majlis', 'Lectures']
 
 export function SearchBar() {
   const [query, setQuery] = useState('')

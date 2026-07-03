@@ -68,14 +68,6 @@ export interface Niyaz {
   isVerified: boolean
 }
 
-export interface Scholar {
-  id: string
-  name: string
-  specialty: string
-  city: string
-  upcomingEvents: number
-  bio: string
-}
 
 export interface ScheduleItem {
   time: string

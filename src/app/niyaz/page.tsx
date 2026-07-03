@@ -4,11 +4,12 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Search, Phone, MapPin, CheckCircle, UtensilsCrossed, Truck, Package } from 'lucide-react'
+import Image from 'next/image'
 import { niyazProviders } from '@/lib/data'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 
-const typeFilters = ['All', 'Restaurant', 'Home-Based']
+const typeFilters = ['All', 'Home-Based', 'Restaurant', 'Catering']
 
 export default function NiyazPage() {
   const [search, setSearch] = useState('')
@@ -30,20 +31,20 @@ export default function NiyazPage() {
     <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
       {/* Header */}
       <div className="mb-10">
-        <div className="text-xs text-gold tracking-widest uppercase mb-2">Niyaz</div>
-        <h1 className="text-4xl font-bold text-white mb-2">Niyaz Providers</h1>
+        <div className="text-xs text-gold tracking-widest uppercase mb-2">Community</div>
+        <h1 className="text-4xl font-bold text-white mb-2">Niyaz / Caterers</h1>
         <p className="text-white/45 text-sm">
-          Find home-based and restaurant niyaz for your majalis and gatherings
+          Find home-based niyaz, restaurants, and catering services for your majalis and gatherings
         </p>
       </div>
 
       {/* List your niyaz CTA */}
       <div className="mb-8 p-5 rounded-2xl border border-gold/20 bg-gold/5 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <div className="text-sm font-semibold text-white mb-0.5">Provide niyaz?</div>
-          <div className="text-xs text-white/50">List your niyaz service and connect with families in your area</div>
+          <div className="text-sm font-semibold text-white mb-0.5">Provide niyaz or catering?</div>
+          <div className="text-xs text-white/50">List your service and connect with families in your area</div>
         </div>
-        <Link href="/list-niyaz">
+        <Link href="/list/niyaz">
           <Button variant="primary" size="sm" className="flex-shrink-0">
             List Your Niyaz
           </Button>
@@ -97,8 +98,18 @@ export default function NiyazPage() {
             >
               {/* Header */}
               <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="w-12 h-12 rounded-xl bg-gold/8 border border-gold/15 flex items-center justify-center flex-shrink-0">
-                  <UtensilsCrossed className="w-5 h-5 text-gold" />
+                <div className="w-12 h-12 rounded-xl bg-gold/8 border border-gold/15 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                  {(niyaz as { images?: string[] }).images?.[0] ? (
+                    <Image
+                      src={(niyaz as { images?: string[] }).images![0]}
+                      alt={niyaz.name}
+                      width={48}
+                      height={48}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <UtensilsCrossed className="w-5 h-5 text-gold" />
+                  )}
                 </div>
                 <div className="flex gap-1.5 flex-wrap justify-end">
                   <Badge variant={niyaz.type === 'RESTAURANT' ? 'blue' : 'green'}>

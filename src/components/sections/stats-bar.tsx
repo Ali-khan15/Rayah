@@ -1,18 +1,41 @@
-import { Calendar, Moon, GraduationCap, UtensilsCrossed } from 'lucide-react'
-import { stats } from '@/lib/data'
+import { Calendar, Moon, UtensilsCrossed, Building2 } from 'lucide-react'
+import { createClient } from '@/lib/supabase/server'
+import { getSelectedCity } from '@/lib/city'
 
-const iconMap = {
-  calendar: Calendar,
-  moon: Moon,
-  'graduation-cap': GraduationCap,
-  utensils: UtensilsCrossed,
-}
+export async function StatsBar() {
+  const supabase = await createClient()
+  const city = await getSelectedCity()
+  const today = new Date().toISOString().split('T')[0]
 
-export function StatsBar() {
+  let eventsQ = supabase.from('events').select('id', { count: 'exact', head: true })
+    .eq('status', 'approved').eq('date', today)
+  if (city) eventsQ = eventsQ.ilike('city', `%${city}%`)
+
+  let niyazQ = supabase.from('listings').select('id', { count: 'exact', head: true })
+    .eq('status', 'approved').eq('type', 'niyaz')
+  if (city) niyazQ = niyazQ.ilike('city', `%${city}%`)
+
+  let centersQ = supabase.from('listings').select('id', { count: 'exact', head: true })
+    .eq('status', 'approved').in('type', ['center', 'mosque'])
+  if (city) centersQ = centersQ.ilike('city', `%${city}%`)
+
+  let businessesQ = supabase.from('listings').select('id', { count: 'exact', head: true })
+    .eq('status', 'approved').eq('type', 'business')
+  if (city) businessesQ = businessesQ.ilike('city', `%${city}%`)
+
+  const [events, niyaz, centers, businesses] = await Promise.all([eventsQ, niyazQ, centersQ, businessesQ])
+
+  const stats = [
+    { label: 'Events Today', value: events.count ?? 0, icon: Calendar },
+    { label: 'Mosques / Centers', value: centers.count ?? 0, icon: Moon },
+    { label: 'Niyaz / Caterers', value: niyaz.count ?? 0, icon: UtensilsCrossed },
+    { label: 'Businesses', value: businesses.count ?? 0, icon: Building2 },
+  ]
+
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {stats.map((stat) => {
-        const Icon = iconMap[stat.icon as keyof typeof iconMap] ?? Calendar
+        const Icon = stat.icon
         return (
           <div
             key={stat.label}

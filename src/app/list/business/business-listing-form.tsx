@@ -26,7 +26,7 @@ type FormData = {
   tags: string
   address: string
   city: string
-  province: string
+  country: string
   postalCode: string
   phone: string
   whatsapp: string
@@ -37,7 +37,7 @@ type FormData = {
 
 const INITIAL: FormData = {
   name: '', category: '', description: '', tags: '',
-  address: '', city: '', province: 'ON', postalCode: '',
+  address: '', city: '', country: 'Canada', postalCode: '',
   phone: '', whatsapp: '', website: '', email: '',
   plan: 'standard',
 }
@@ -167,13 +167,8 @@ export function BusinessListingForm() {
                 <input value={form.city} onChange={e => set('city', e.target.value)} type="text" placeholder="Mississauga" className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/8 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-gold/30 transition-all" />
               </div>
               <div>
-                <label className="block text-xs font-medium text-white/50 mb-1.5">Province *</label>
-                <select value={form.province} onChange={e => set('province', e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-[#141414] border border-white/8 text-sm text-white focus:outline-none focus:border-gold/30 transition-all">
-                  <option value="ON">Ontario</option>
-                  <option value="BC">British Columbia</option>
-                  <option value="AB">Alberta</option>
-                  <option value="QC">Quebec</option>
-                </select>
+                <label className="block text-xs font-medium text-white/50 mb-1.5">Country *</label>
+                <input value={form.country} onChange={e => set('country', e.target.value)} type="text" placeholder="e.g. Canada, UK, USA" className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/8 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-gold/30 transition-all" />
               </div>
             </div>
             <div>
@@ -252,7 +247,7 @@ export function BusinessListingForm() {
             <div className="space-y-3 rounded-xl border border-white/6 p-4 bg-white/[0.02] text-xs text-white/60">
               <div><span className="text-white/35">Name:</span> <span className="text-white">{form.name}</span></div>
               <div><span className="text-white/35">Category:</span> {form.category}</div>
-              <div><span className="text-white/35">Location:</span> {form.address}, {form.city}, {form.province}</div>
+              <div><span className="text-white/35">Location:</span> {form.address}, {form.city}, {form.country}</div>
               <div><span className="text-white/35">Phone:</span> {form.phone || '—'}</div>
               <div><span className="text-white/35">Plan:</span> <span className="text-gold">{form.plan}</span></div>
             </div>
