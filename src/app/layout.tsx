@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { NavbarServer } from '@/components/layout/navbar-server'
 import { ConditionalFooter } from '@/components/layout/conditional-footer'
+import { TimezoneDetector } from '@/components/timezone-detector'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -77,6 +78,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="bg-[#0a0a0a] text-white min-h-screen flex flex-col antialiased">
+        <TimezoneDetector />
         <NavbarServer />
         <main className="flex-1 pt-16">
           {children}

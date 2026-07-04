@@ -18,7 +18,7 @@ export const businessListingSchema = z.object({
   province: z.string().min(2, 'Province is required'),
   postalCode: z
     .string()
-    .regex(/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/, 'Invalid Canadian postal code')
+    .max(20, 'Postal code too long')
     .optional()
     .or(z.literal('')),
   phone: z

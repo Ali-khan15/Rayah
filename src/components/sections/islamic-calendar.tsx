@@ -1,9 +1,30 @@
 import Link from 'next/link'
 import { Moon, ChevronRight } from 'lucide-react'
 import { getHijriDate } from '@/lib/hijri'
+import { getUserTimezone, getLocalDate } from '@/lib/timezone'
+import { getHijriOverride } from '@/actions/admin'
 
-export function IslamicCalendar() {
-  const hijri = getHijriDate(new Date())
+const HIJRI_MONTHS = [
+  'Muharram', 'Safar', "Rabi' al-Awwal", "Rabi' al-Thani",
+  'Jumada al-Awwal', 'Jumada al-Thani', 'Rajab', "Sha'ban",
+  'Ramadan', 'Shawwal', "Dhu al-Qi'dah", 'Dhu al-Hijjah',
+]
+
+export async function IslamicCalendar() {
+  const [tz, override] = await Promise.all([getUserTimezone(), getHijriOverride()])
+
+  let hijri
+  if (override) {
+    const base = getHijriDate(getLocalDate(tz))
+    hijri = {
+      ...base,
+      day: override.day,
+      month: HIJRI_MONTHS[override.month - 1] ?? base.month,
+      year: override.year,
+    }
+  } else {
+    hijri = getHijriDate(getLocalDate(tz))
+  }
 
   return (
     <div className="rounded-2xl border border-gold/15 bg-[#141414] overflow-hidden">

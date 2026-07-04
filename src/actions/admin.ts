@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { revalidatePath } from 'next/cache'
 
 async function requireAdmin() {
   const supabase = await createClient()
@@ -21,11 +22,12 @@ async function requireAdmin() {
 export async function getPendingListings() {
   await requireAdmin()
   const admin = createAdminClient()
-  const { data } = await admin
+  const { data, error } = await admin
     .from('listings')
     .select('*, profiles(full_name, email)')
     .eq('status', 'pending')
     .order('created_at', { ascending: true })
+  if (error) console.error('getPendingListings error:', error)
   return data ?? []
 }
 
@@ -37,7 +39,8 @@ export async function getAllListings(status?: string) {
     .select('*, profiles(full_name, email)')
     .order('created_at', { ascending: false })
   if (status) query = query.eq('status', status)
-  const { data } = await query
+  const { data, error } = await query
+  if (error) console.error('getAllListings error:', error)
   return data ?? []
 }
 
@@ -74,19 +77,131 @@ export async function featureListing(id: string, featured: boolean) {
   return { success: true }
 }
 
+// ── Hijri Date Override ──────────────────────────────────────────
+
+export type HijriOverride = {
+  day: number
+  month: number
+  year: number
+  expires_at: string | null
+  note: string
+}
+
+export async function getHijriOverride(): Promise<HijriOverride | null> {
+  const supabase = await createClient()
+  const { data } = await supabase
+    .from('settings')
+    .select('value')
+    .eq('key', 'hijri_override')
+    .maybeSingle()
+
+  if (!data) return null
+  const override = data.value as HijriOverride
+  if (override.expires_at && new Date(override.expires_at) < new Date()) return null
+  return override
+}
+
+export async function setHijriOverride(
+  _prev: unknown,
+  formData: FormData
+): Promise<{ error?: string; success?: string }> {
+  try {
+    await requireAdmin()
+    const admin = createAdminClient()
+
+    const day = parseInt(formData.get('day') as string)
+    const month = parseInt(formData.get('month') as string)
+    const year = parseInt(formData.get('year') as string)
+    const expiresIn = formData.get('expires_in') as string
+    const note = (formData.get('note') as string).trim()
+
+    if (!day || !month || !year || day < 1 || day > 30 || month < 1 || month > 12) {
+      return { error: 'Invalid date values.' }
+    }
+
+    let expires_at: string | null = null
+    if (expiresIn !== 'manual') {
+      const exp = new Date()
+      exp.setHours(exp.getHours() + parseInt(expiresIn))
+      expires_at = exp.toISOString()
+    }
+
+    await admin
+      .from('settings')
+      .upsert({ key: 'hijri_override', value: { day, month, year, expires_at, note }, updated_at: new Date().toISOString() })
+
+    revalidatePath('/')
+    return { success: 'Hijri date override saved successfully.' }
+  } catch {
+    return { error: 'Unauthorized or failed to save.' }
+  }
+}
+
+export async function clearHijriOverride(
+  _prev: unknown,
+  _formData: FormData
+): Promise<{ error?: string; success?: string }> {
+  try {
+    await requireAdmin()
+    const admin = createAdminClient()
+    await admin.from('settings').delete().eq('key', 'hijri_override')
+    revalidatePath('/')
+    return { success: 'Override cleared. Auto-calculated date is now active.' }
+  } catch {
+    return { error: 'Unauthorized or failed to clear.' }
+  }
+}
+
+export async function getPendingEvents() {
+  await requireAdmin()
+  const admin = createAdminClient()
+  const { data, error } = await admin
+    .from('events')
+    .select('*')
+    .eq('status', 'pending')
+    .order('created_at', { ascending: true })
+  if (error) console.error('getPendingEvents error:', error)
+  return data ?? []
+}
+
+export async function approveEvent(id: string) {
+  await requireAdmin()
+  const admin = createAdminClient()
+  const { error } = await admin
+    .from('events')
+    .update({ status: 'approved' })
+    .eq('id', id)
+  if (error) return { error: 'Failed to approve event.' }
+  revalidatePath('/admin/pending')
+  return { success: true }
+}
+
+export async function rejectEvent(id: string) {
+  await requireAdmin()
+  const admin = createAdminClient()
+  const { error } = await admin
+    .from('events')
+    .update({ status: 'rejected' })
+    .eq('id', id)
+  if (error) return { error: 'Failed to reject event.' }
+  revalidatePath('/admin/pending')
+  return { success: true }
+}
+
 export async function getAdminStats() {
   await requireAdmin()
   const admin = createAdminClient()
 
-  const [pending, approved, rejected, profiles] = await Promise.all([
+  const [pendingListings, pendingEvents, approved, rejected, profiles] = await Promise.all([
     admin.from('listings').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    admin.from('events').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
     admin.from('listings').select('id', { count: 'exact', head: true }).eq('status', 'approved'),
     admin.from('listings').select('id', { count: 'exact', head: true }).eq('status', 'rejected'),
     admin.from('profiles').select('id', { count: 'exact', head: true }),
   ])
 
   return {
-    pending: pending.count ?? 0,
+    pending: (pendingListings.count ?? 0) + (pendingEvents.count ?? 0),
     approved: approved.count ?? 0,
     rejected: rejected.count ?? 0,
     users: profiles.count ?? 0,

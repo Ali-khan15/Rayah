@@ -59,6 +59,9 @@ export const CITIES = [
   { label: 'Hyderabad', value: 'Hyderabad', country: 'India' },
   { label: 'Delhi', value: 'Delhi', country: 'India' },
   { label: 'Dhaka', value: 'Dhaka', country: 'Bangladesh' },
+  // South Asia (more)
+  { label: 'New Delhi', value: 'New Delhi', country: 'India' },
+  { label: 'Colombo', value: 'Colombo', country: 'Sri Lanka' },
   // East Africa
   { label: 'Nairobi', value: 'Nairobi', country: 'Kenya' },
   { label: 'Dar es Salaam', value: 'Dar es Salaam', country: 'Tanzania' },
